@@ -1,1 +1,1 @@
-Welcome to the renamer wiki!
+* [Usage examples](../examples)
