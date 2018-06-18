@@ -1,1 +1,1 @@
-* [Usage examples](../examples)
+* [Usage examples](./examples)
