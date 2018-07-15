@@ -1,5 +1,7 @@
 Some real-world examples.
 
+## Basics
+
 ### Simple replace
 
 ```
@@ -50,6 +52,32 @@ $ renamer --find "pic" --replace "photo" "**"
         </tr>
     </tbody>
 </table>
+
+### Strip out unwanted text
+
+If omitted, `--replace` defaults to an empty string.
+
+```
+$ renamer --find "Season 1 - " *
+```
+
+<table>
+    <thead>
+        <tr><th>Before</th><th>After</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><pre><code>.
+├── Season 1 - A boring episode.mp4
+├── Season 1 - Not boring episode.mp4</code></pre></td>
+            <td><pre><code>.
+├── A boring episode.mp4
+├── Not boring episode.mp4</code></pre></td>
+        </tr>
+    </tbody>
+</table>
+
+## Regular Expression examples
 
 ### Prefix files and folders, recursively
 
@@ -103,30 +131,6 @@ $ renamer --find "/mpeg4/i" --replace "mp4" *
     </tbody>
 </table>
 
-### Strip out unwanted text
-
-If omitted, `--replace` defaults to an empty string.
-
-```
-$ renamer --find "Season 1 - " *
-```
-
-<table>
-    <thead>
-        <tr><th>Before</th><th>After</th></tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><pre><code>.
-├── Season 1 - A boring episode.mp4
-├── Season 1 - Not boring episode.mp4</code></pre></td>
-            <td><pre><code>.
-├── A boring episode.mp4
-├── Not boring episode.mp4</code></pre></td>
-        </tr>
-    </tbody>
-</table>
-
 ### Simple filename cleanup
 
 ```
@@ -147,32 +151,6 @@ $ renamer --find "/.*_(\d+)_.*/" --replace "Video $1.mp4" *
 ├── Video 3.mp4
 ├── Video 34.mp4
 ├── Video 53.mp4</code></pre></td>
-        </tr>
-    </tbody>
-</table>
-
-### Give your images a new numbering scheme
-
-The special `{{index}}` token in the `--replace` string will be replaced with a number, incremented every time a file is renamed. This example also highlights that if omitted, the `--find` value defaults to the full filename.
-
-```
-$ renamer --replace "Image{{index}}.jpg" *
-```
-
-<table>
-    <thead>
-        <tr><th>Before</th><th>After</th></tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><pre><code>.
-├── IMG_5776.JPG
-├── IMG_5777.JPG
-├── IMG_5778.JPG</code></pre></td>
-            <td><pre><code>.
-├── Image1.jpg
-├── Image2.jpg
-├── Image3.jpg</code></pre></td>
         </tr>
     </tbody>
 </table>
@@ -220,6 +198,34 @@ $ renamer --find "/(data\d)(\.\w+)/" --replace "$1 (checked by Lloyd)$2" *
 ├── data1 (checked by Lloyd).csv
 ├── data2 (checked by Lloyd).csv
 ├── data3 (checked by Lloyd).xls</code></pre></td>
+        </tr>
+    </tbody>
+</table>
+
+## Index token
+
+### Give your images a new numbering scheme
+
+The special `{{index}}` token in the `--replace` string will be replaced with a number, incremented every time a file is renamed. This example also highlights that if omitted, the `--find` value defaults to the full filename.
+
+```
+$ renamer --replace "Image{{index}}.jpg" *
+```
+
+<table>
+    <thead>
+        <tr><th>Before</th><th>After</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><pre><code>.
+├── IMG_5776.JPG
+├── IMG_5777.JPG
+├── IMG_5778.JPG</code></pre></td>
+            <td><pre><code>.
+├── Image1.jpg
+├── Image2.jpg
+├── Image3.jpg</code></pre></td>
         </tr>
     </tbody>
 </table>
