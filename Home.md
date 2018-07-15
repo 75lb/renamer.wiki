@@ -6,6 +6,7 @@
 
 * [How to use a plugin]()
 * [How to write a plugin]()
+* How to use renamer programmatically
 
 ## Usage examples
 
