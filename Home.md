@@ -9,5 +9,5 @@
 ## Tutorials
 
 * [How to use plugins](./How-to-use-renamer-plugins)
-* [How to write a plugin]()
+* [How to write a plugin](./How-to-write-a-renamer-plugin)
 * How to use renamer programmatically
