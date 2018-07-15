@@ -1,11 +1,17 @@
 Some real-world examples.
 
-## Basics
+_All examples include the dry-run `-d` option to avoid any accidents caused by copy-pasting these commands._
+
+## The basics
+
+The `--find` option accepts a plain string or [Javascript regular expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions).
 
 ### Simple replace
 
+The `*` wildcard in this command means "all files and directories in the current working directory".
+
 ```
-$ renamer --find "[bad]" --replace "[good]" *
+$ renamer -d --find "[bad]" --replace "[good]" *
 ```
 
 <table>
@@ -26,8 +32,10 @@ $ renamer --find "[bad]" --replace "[good]" *
 
 ### Rename files and folders, recursively
 
+The `**` wildcard in this command matches all files and directories recursively from the current working directory downward. If the pattern is followed by a `/`, only directories and subdirectories match.
+
 ```
-$ renamer --find "pic" --replace "photo" "**"
+$ renamer -d --find "pic" --replace "photo" "**"
 ```
 
 <table>
@@ -58,7 +66,7 @@ $ renamer --find "pic" --replace "photo" "**"
 If omitted, `--replace` defaults to an empty string.
 
 ```
-$ renamer --find "Season 1 - " *
+$ renamer -d --find "Season 1 - " *
 ```
 
 <table>
@@ -79,12 +87,14 @@ $ renamer --find "Season 1 - " *
 
 ## Regular Expression examples
 
+These examples demonstrate using regular expressions in find expressions.
+
 ### Prefix files and folders, recursively
 
 The `--find` option accepts a plain string or [Javascript regular expression literal](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions).
 
 ```
-$ renamer --find "/^/" --replace "good-" "**"
+$ renamer -d --find "/^/" --replace "good-" "**"
 ```
 
 <table>
@@ -113,7 +123,7 @@ $ renamer --find "/^/" --replace "good-" "**"
 ### Case insenstive finds
 
 ```
-$ renamer --find "/mpeg4/i" --replace "mp4" *
+$ renamer -d --find "/mpeg4/i" --replace "mp4" *
 ```
 <table>
     <thead>
@@ -134,7 +144,7 @@ $ renamer --find "/mpeg4/i" --replace "mp4" *
 ### Simple filename cleanup
 
 ```
-$ renamer --find "/.*_(\d+)_.*/" --replace "Video $1.mp4" *
+$ renamer -d --find "/.*_(\d+)_.*/" --replace "Video $1.mp4" *
 ```
 
 <table>
@@ -160,7 +170,7 @@ $ renamer --find "/.*_(\d+)_.*/" --replace "Video $1.mp4" *
 This example replaces all full-stops except the final one before the extension name.
 
 ```
-$ renamer --find "/\.(?!\w+$)/g" --replace " " *
+$ renamer -d --find "/\.(?!\w+$)/g" --replace " " *
 ```
 
 <table>
@@ -181,7 +191,7 @@ $ renamer --find "/\.(?!\w+$)/g" --replace " " *
 
 ### If not already done, add your name to matching files
 ```
-$ renamer --find "/(data\d)(\.\w+)/" --replace "$1 (checked by Lloyd)$2" *
+$ renamer -d --find "/(data\d)(\.\w+)/" --replace "$1 (checked by Lloyd)$2" *
 ```
 
 <table>
@@ -209,7 +219,7 @@ $ renamer --find "/(data\d)(\.\w+)/" --replace "$1 (checked by Lloyd)$2" *
 The special `{{index}}` token in the `--replace` string will be replaced with a number, incremented every time a file is renamed. This example also highlights that if omitted, the `--find` value defaults to the full filename.
 
 ```
-$ renamer --replace "Image{{index}}.jpg" *
+$ renamer -d --replace "Image{{index}}.jpg" *
 ```
 
 <table>
