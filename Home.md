@@ -5,6 +5,7 @@
 * [Usage examples](./examples)
 * [API docs](https://github.com/75lb/renamer/blob/next/docs/API.md)
 * [CLI docs](./Renamer-CLI-docs)
+* [Plugin list](https://www.npmjs.com/search?q=keywords%3Arenamer-plugin)
 
 ## Tutorials
 
