@@ -74,29 +74,3 @@ $ renamer --find "Season 1 - " *
         </tr>
     </tbody>
 </table>
-
-### Give your images a new numbering scheme
-
-The special `{{index}}` token in the `--replace` string will be replaced with a number, incremented every time a file is renamed. This example also highlights that if omitted, the `--find` value defaults to the full filename.
-
-```
-$ renamer --replace "Image{{index}}.jpg" *
-```
-
-<table>
-    <thead>
-        <tr><th>Before</th><th>After</th></tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><pre><code>.
-├── IMG_5776.JPG
-├── IMG_5777.JPG
-├── IMG_5778.JPG</code></pre></td>
-            <td><pre><code>.
-├── Image1.jpg
-├── Image2.jpg
-├── Image3.jpg</code></pre></td>
-        </tr>
-    </tbody>
-</table>
