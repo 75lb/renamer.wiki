@@ -8,6 +8,6 @@
 
 ## Tutorials
 
-* [How to use a plugin]()
+* [How to use plugins](./How-to-use-renamer-plugins)
 * [How to write a plugin]()
 * How to use renamer programmatically
