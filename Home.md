@@ -1,3 +1,12 @@
+## Documentation
+
+* [API docs](https://github.com/75lb/renamer/blob/next/docs/API.md)
+
+## Tutorials
+
+* [How to use a plugin]()
+* [How to write a plugin]()
+
 ## Usage examples
 
 * [simple find and replace](./examples)
