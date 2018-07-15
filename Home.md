@@ -1,6 +1,7 @@
-## Documentation
+## Usage examples
 
-* [API docs](https://github.com/75lb/renamer/blob/next/docs/API.md)
+* [simple find and replace](./examples)
+* [Regular expressions](./Rename-files-using-a-regular-expression)
 
 ## Tutorials
 
@@ -8,7 +9,6 @@
 * [How to write a plugin]()
 * How to use renamer programmatically
 
-## Usage examples
+## Documentation
 
-* [simple find and replace](./examples)
-* [Regular expressions](./Rename-files-using-a-regular-expression)
+* [API docs](https://github.com/75lb/renamer/blob/next/docs/API.md)
