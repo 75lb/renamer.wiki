@@ -1,12 +1,12 @@
 Some real-world examples.
 
 **Take note:**
-* All examples include the dry-run `-d` option to avoid any accidents caused by copy-pasting these commands.
+* All examples include the dry-run `-d` option to avoid any accidents caused by copy-pasting the commands.
 * The examples are tailored for Windows users, therefore use double-quotes. **Mac/Linux users must replace the double with single quotes for the examples below to function correctly**.
 
 ## The basics
 
-The `--find` option accepts a plain string or [Javascript regular expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions).
+Some examples using plain text `--find` and `--replace` strings.
 
 ### Simple replace
 
@@ -34,7 +34,7 @@ $ renamer -d --find "[bad]" --replace "[good]" *
 
 ### Rename files and folders, recursively
 
-The `**` wildcard in this command matches all files and directories recursively from the current working directory downward. If the pattern is followed by a `/`, only directories and subdirectories match.
+The `**` wildcard in this command matches all files and directories recursively from the current working directory downward.
 
 ```
 $ renamer -d --find "pic" --replace "photo" "**"
@@ -65,7 +65,34 @@ $ renamer -d --find "pic" --replace "photo" "**"
 
 ### Operate only on directories
 
-Todo. 
+If the `**` pattern is followed by a `/`, only directories and subdirectories match.
+
+```
+$ renamer -d --find pic --replace photo "**/"
+```
+
+<table>
+    <thead>
+        <tr><th>Before</th><th>After</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><pre><code>.
+├── pic1.jpg
+├── pic2.jpg
+└── pics
+    ├── pic3.jpg
+    └── pic4.jpg
+</code></pre></td>
+            <td><pre><code>.
+├── pic1.jpg
+├── pic2.jpg
+└── photos
+    ├── pic3.jpg
+    └── pic4.jpg</code></pre></td>
+        </tr>
+    </tbody>
+</table>
 
 ### Strip out unwanted text
 
@@ -174,9 +201,28 @@ $ renamer -d --find "/mpeg4/i" --replace "mp4" *
     </tbody>
 </table>
 
-### Global replace
+### Replace all matches
 
-Todo.
+By default, matches are replaced only once. Use a regular expression with the `g` flag to replace all matches.
+
+```
+$ renamer -d --find "/e/g" --replace "E" *
+```
+<table>
+    <thead>
+        <tr><th>Before</th><th>After</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><pre><code>.
+├── A video.mp4
+├── Another video.mp4</code></pre></td>
+            <td><pre><code>.
+├── A vidEo.mp4
+├── AnothEr vidEo.mp4</code></pre></td>
+        </tr>
+    </tbody>
+</table>
 
 ### Simple filename cleanup
 
