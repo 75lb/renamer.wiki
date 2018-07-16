@@ -1,4 +1,4 @@
-All renamer behaviour is defined by chaining together one or more replacement plugins. The built-in behaviour chains two plugins: "default" and "index". At any point, you can see a description of the loaded or built-in replace chain by viewing the CLI usage instructions (`renamer --help`):
+All renamer behaviour is defined by chaining together one or more replacement plugins. Input files are processed by each plugin in the chain, in order, with the output of one plugin being passed as input to the next. The built-in behaviour chains two plugins: "default" and "index". At any point, you can see a description of the loaded or built-in replace chain by viewing the CLI usage instructions (`renamer --help`):
 
 ```
 Replace chain
@@ -26,12 +26,54 @@ Plugin: Index
                     Defaults to `%d`.
 ```
 
-A plugin is a module which exports a function returning a class. This is the most simple possible plugin module. The module exports a function which returns the plugin class. The class must define a `replace` method which receives each `filePath` (e.g. `/user/Lloyd/Pictures/something.jpg`) as input and returns a modified path. This example simply appends a `jpg` extension to each file.
+You create a custom replace chain by setting the `--plugin` option one or more times. Some plugins can be used in isolation, for example [renamer-case](https://github.com/75lb/renamer-case). Install the plugin then use it with the `--help` option.
 
-```js
-module.exports = () => class Example {
-  replace (filePath) {
-    return filePath + '.jpg'
-  }
-}
+```
+$ npm install -g renamer-case
+$ renamer --plugin renamer-case --help
+```
+
+You'll see your replace chain consists of this one single plugin.
+
+```
+Replace chain
+
+  ↓ RenamerCase   Renamer plugin to set the case of a filename.
+```
+
+Near the bottom of the usage guide you'll see a list of options it accepts.
+
+```
+Plugin: RenamerCase
+
+  --case    Renames the file using the specified case. Possible values: camel, kebab,
+            lower, upper, snake, start.
+```
+
+This example changes the case of all input file names to camel-case. It highlights also that the `renamer-` prefix of plugins can be omitted for brevity.
+
+```
+$ renamer -d --plugin case --case camel *
+```
+
+Some plugins work best following the built-in "default" plugin, for example [renamer-index-dir](https://github.com/75lb/renamer-index-dir). This plugin works the same as the built-in "index" except each directory has its own count.
+
+```
+$ npm install -g renamer-index-dir
+$ renamer --plugin default --plugin index-dir --help
+```
+
+The replace chain.
+
+```
+Replace chain
+
+  ↓ Default           Find and replace strings and regular expressions.
+  ↓ RenamerIndexDir   Replaces the `{{index}}` token, resetting the counter for each folder visited.
+```
+
+An example invocation.
+
+```
+$ renamer --p default -p index-dir --find "/$/" --replace {{index}} "*/*"
 ```
