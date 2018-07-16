@@ -2,12 +2,24 @@ First read the [API docs]().
 
 ### Typical usage
 
+Assuming your current folder looks like this: 
+
+```
+pics
+├── pic1.jpg
+├── pic2.jpg
+```
+
+Running this script...
+
 ```js
 const Renamer = require('renamer')
 const renamer = new Renamer()
+
 renamer.on('rename-start', replaceResult => {
   console.log(replaceResult)
 })
+
 renamer.rename({
   files: [ 'pics/*' ],
   find: 'pic',
@@ -16,16 +28,7 @@ renamer.rename({
 })
 ```
 
-Assuming your current folder looks like this: 
-
-```
-pics
-├── pic1.jpg
-├── pic2.jpg
-└── pics
-```
-
-Running the above script will result in the following output. 
+...will result in the following output. 
 
 ```
 $ node example.js
