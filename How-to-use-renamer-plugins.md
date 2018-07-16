@@ -1,4 +1,4 @@
-All renamer behaviour is defined by chaining together one or more replacement plugins. Input files are processed by each plugin in the chain, in order, with the output of one plugin being passed as input to the next. The built-in behaviour chains two plugins: "default" and "index". At any point, you can see a description of the loaded or built-in replace chain by viewing the CLI usage instructions (`renamer --help`):
+All renamer behaviour is defined by chaining together one or more replacement plugins. Input files are processed by each plugin in the chain, in order, with the output of one plugin being passed as input to the next. The default behaviour chains two built-in plugins: "default" and "index". At any point, you can see a description of the default (or custom) replace chain by viewing the CLI usage instructions (`renamer --help`):
 
 ```
 Replace chain
@@ -33,7 +33,7 @@ $ npm install -g renamer-case
 $ renamer --plugin renamer-case --help
 ```
 
-You'll see your replace chain consists of this one single plugin.
+You'll see the replace chain now consists of this one single plugin.
 
 ```
 Replace chain
