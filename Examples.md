@@ -1,6 +1,8 @@
 Some real-world examples.
 
-_All examples include the dry-run `-d` option to avoid any accidents caused by copy-pasting these commands._
+**Take note:**
+* All examples include the dry-run `-d` option to avoid any accidents caused by copy-pasting these commands.
+* The examples are tailored for Windows users, therefore use double-quotes. **Mac/Linux users must replace the double with single quotes for the examples below to function correctly**.
 
 ## The basics
 
@@ -61,6 +63,10 @@ $ renamer -d --find "pic" --replace "photo" "**"
     </tbody>
 </table>
 
+### Operate only on directories
+
+Todo. 
+
 ### Strip out unwanted text
 
 If omitted, `--replace` defaults to an empty string.
@@ -87,11 +93,9 @@ $ renamer -d --find "Season 1 - " *
 
 ## Regular Expression examples
 
-These examples demonstrate using regular expressions in find expressions.
+The `--find` option accepts a plain string or [Javascript regular expression literal](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions). These examples demonstrate using regular expressions in find expressions.
 
 ### Prefix files and folders, recursively
-
-The `--find` option accepts a plain string or [Javascript regular expression literal](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions).
 
 ```
 $ renamer -d --find "/^/" --replace "good-" "**"
@@ -120,7 +124,36 @@ $ renamer -d --find "/^/" --replace "good-" "**"
     </tbody>
 </table>
 
-### Case insenstive finds
+### Append suffix to files and folders, recursively
+
+```
+$ renamer -d --find "/$/" --replace=-good --path-element name "**"
+```
+
+<table>
+    <thead>
+        <tr><th>Before</th><th>After</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><pre><code>.
+├── pic1.jpg
+├── pic2.jpg
+└── pics
+    ├── pic3.jpg
+    └── pic4.jpg
+</code></pre></td>
+            <td><pre><code>.
+├── pic1-good.jpg
+├── pic2-good.jpg
+└── pics-good
+    ├── pic3-good.jpg
+    └── pic4-good.jpg</code></pre></td>
+        </tr>
+    </tbody>
+</table>
+
+### Case insensitive finds
 
 ```
 $ renamer -d --find "/mpeg4/i" --replace "mp4" *
@@ -140,6 +173,10 @@ $ renamer -d --find "/mpeg4/i" --replace "mp4" *
         </tr>
     </tbody>
 </table>
+
+### Global replace
+
+Todo.
 
 ### Simple filename cleanup
 
