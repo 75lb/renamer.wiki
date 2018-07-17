@@ -118,6 +118,39 @@ $ renamer -d --find "Season 1 - " *
     </tbody>
 </table>
 
+### Replace a specific path element
+
+This diagram below highlights the different elements of a path. You can operate on a specific element using the `--path-element` option - valid values are `base`, `name` and `ext`.
+
+```
+┌─────────────────────┬────────────┐
+│          dir        │    base    │
+├──────┬              ├──────┬─────┤
+│ root │              │ name │ ext │
+"  /    home/user/dir / file  .txt "
+└──────┴──────────────┴──────┴─────┘
+```
+
+This example renames only the file extension.
+
+```
+$ renamer -d --path-element ext --find txt --replace log *
+```
+
+<table>
+    <thead>
+        <tr><th>Before</th><th>After</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><pre><code>.
+└── A txt file.txt</td>
+            <td><pre><code>.
+└── A txt file.log</td>
+        </tr>
+    </tbody>
+</table>
+
 ## Regular Expression examples
 
 The `--find` option accepts a plain string or [Javascript regular expression literal](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions). These examples demonstrate using regular expressions in find expressions.
