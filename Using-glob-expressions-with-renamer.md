@@ -1,4 +1,4 @@
-Renamer comes with globbing support built in supporting all special characters [described here](https://github.com/isaacs/node-glob#glob-primer).
+Renamer comes with globbing support built in supporting the special characters [described here](https://github.com/isaacs/node-glob#glob-primer).
 
 For example, this command operates on all `js` files in the current directory:
 
@@ -18,5 +18,5 @@ this command operates on all `js` files from the `lib` directory downward:
 $ renamer --find this --replace that "lib/**/*.js"
 ```
 
-**Bash users without globstar will need to enclose the glob expression in quotes to prevent native file expansion**, i.e. `"**/*.js"`
+**Bash users without globstar enabled will need to enclose the glob expression in quotes to prevent native file expansion**, i.e. `"**/*.js"`
 
