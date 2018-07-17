@@ -16,7 +16,7 @@ Running this script...
 const Renamer = require('renamer')
 const renamer = new Renamer()
 
-renamer.on('rename-start', replaceResult => {
+renamer.on('replace-result', replaceResult => {
   console.log(replaceResult)
 })
 
