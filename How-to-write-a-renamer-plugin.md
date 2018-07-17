@@ -49,7 +49,7 @@ module.exports = PluginBase => class Example extends PluginBase {
 
 ### Description
 
-The finishing touch is to give your plugin a description which will be printed in the replace chain details.
+The finishing touch is to give your plugin a description which will be printed in the "replace chain" section of `renamer --help`.
 
 ```js
 module.exports = PluginBase => class Example extends PluginBase {
