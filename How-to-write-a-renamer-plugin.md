@@ -18,6 +18,7 @@ The full signature of the `replace` method looks like this.
    * @param {object} options - The current options, e.g. `options.find`, `options.replace` plus any custom options.
    * @param {number} index - The index of the current filePath in the full list of files to process.
    * @param {string[]} files - The full list of files to process (after any glob expressions have been expanded).
+   * @returns {string} - The modified file path.
    */
   replace (filePath, options, index, files) {
     // do work
