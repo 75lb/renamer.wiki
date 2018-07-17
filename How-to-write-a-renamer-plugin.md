@@ -99,7 +99,7 @@ If your plugin module is saved locally, you can load it via its path. This comma
 $ renamer --plugin ./example-plugin.js --help
 ```
 
-To share your plugin with the world, publish it to npm. Be sure to add `renamer-plugin` to the `keywords` property in `package.json` to help us find your plugin in [this list](https://www.npmjs.com/search?q=keywords%3Arenamer-plugin). Other users can install and use your plugin like so.
+To share your plugin with the world, publish it to npm. Be sure to add `renamer-plugin` to the `keywords` property in `package.json` to help us find your plugin in [this list](https://npms.io/search?q=keywords%3Arenamer-plugin). Other users can install and use your plugin like so.
 
 ```
 $ npm install -g renamer-example-plugin
