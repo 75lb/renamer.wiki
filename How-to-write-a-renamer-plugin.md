@@ -1,3 +1,5 @@
+### Overview and replace method 
+
 A renamer plugin is a module which exports a function accepting a base class as input, returning a class extending that base. Below is the most simple possible plugin module. The class must define a `replace` method which receives each `filePath` (e.g. `/user/Lloyd/Pictures/something.jpg`) as input and returns a modified path. This trivial example appends a `jpg` extension to each file.
 
 ```js
@@ -22,6 +24,8 @@ The full signature of the `replace` method looks like this.
   }
 ```
 
+### Custom options
+
 You can pass variables into the replace method by defining command-line options. To do this, you add an `optionDefinitions` method which returns one or more [option definition](https://github.com/75lb/command-line-args/blob/master/doc/option-definition.md) objects. In this example, we define an `--ext-name` option which expects a string argument. The `options` object passed to the `replace` method will contain (in camel-case) all option values set on the command-line. 
 
 ```js
@@ -41,6 +45,8 @@ module.exports = PluginBase => class Example extends PluginBase {
   }
 }
 ```
+
+### Description
 
 The finishing touch is to give your plugin a description which will be printed in the replace chain details.
 
@@ -63,6 +69,29 @@ module.exports = PluginBase => class Example extends PluginBase {
   }
 }
 ```
+
+### Colour and formatting
+
+Chalk [template literal syntax](https://github.com/chalk/chalk#tagged-template-literal) can be used anywhere within the string returned by `description()` and/or each `description` or `typeLabel` property of the objects returned by `optionDefinitions()`. For example
+
+```js
+description () {
+  return 'This description has {red.underline underlined red text} in it.'
+}
+```
+
+Similar example in the option definitions.
+
+```js
+optionDefinitions () {
+  return [{
+    name: 'ext-name',
+    description: 'The {blue.italic extension} to append to each file.'
+  }]
+}
+```
+
+### Using and sharing
 
 If your plugin module is saved locally, you can load it via its path. This command will show your plugin description and custom options in the usage guide.
 
