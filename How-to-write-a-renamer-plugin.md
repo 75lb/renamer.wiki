@@ -91,7 +91,7 @@ optionDefinitions () {
 }
 ```
 
-### Using and sharing
+### Use and sharing
 
 If your plugin module is saved locally, you can load it via its path. This command will show your plugin description and custom options in the usage guide.
 
