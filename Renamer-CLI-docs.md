@@ -12,7 +12,7 @@ You can view these docs at any time by running `renamer --help`.
 <u>Replace chain</u>
 
   ↓ Default   Find and replace strings and regular expressions.                                                      
-  ↓ Index     Replace the `{{index}}` token in a replace expression with a number incremented for each file renamed. 
+  ↓ Index     Replace the `{{index}}` token in a path with a number incremented for each file renamed.
 
 <u>General options</u>
 
@@ -37,10 +37,10 @@ You can view these docs at any time by running `renamer --help`.
 
   -f, --find string      Optional find string (e.g. `one`) or regular expression literal (e.g.
                          `/one/i`). If omitted, the whole filename will be matched and replaced.
-  -r, --replace string   The replace string. If omitted, defaults to a empty string. The special token
-                         `{{index}}` will insert a number, incremented each time a file is replaced.
-  -e, --path-element     The path element to rename, valid values are "base" (the default), "name" and
-                         "ext".
+  -r, --replace string   The replace string. If omitted, defaults to an empty string.
+  -e, --path-element     The path element to rename, valid values are `base` (the default), `name` and
+                         `ext`. For example, in the path `pics/image.jpg`, the base is `image.jpg`,
+                         the name is `image` and the ext is `.jpg`.
 
 <u>Plugin: Index</u>
 
