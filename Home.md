@@ -1,4 +1,4 @@
-***These docs are for renamer version 1 and are a work in progress.***
+Feel free to edit this wiki.
 
 ## Documentation
 
