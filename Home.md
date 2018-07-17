@@ -13,6 +13,7 @@ Feel free to edit this wiki.
 * [How to write a plugin](./How-to-write-a-renamer-plugin)
 * [How to use renamer programmatically](How-to-use-renamer-programmatically)
 * [Using glob expressions](./Using-glob-expressions-with-renamer)
+* [How to change the case of a file on a case-insensitive OS](./How-to-change-the-case-of-a-file-on-a-case-insensitive-OS)
 
 ## Troubleshooting
 
