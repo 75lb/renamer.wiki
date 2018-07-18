@@ -219,6 +219,32 @@ $ renamer -d --find "/$/" --replace=-good --path-element name "**"
     </tbody>
 </table>
 
+### Add a conditional suffix
+
+Add a `(done)` suffix to the `name` element only in cases where it does not already exist.
+
+```
+$ renamer -d --path-element name --find "/(data\d+)$/" --replace "$1 (done)" *
+```
+
+<table>
+    <thead>
+        <tr><th>Before</th><th>After</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><pre><code>.
+├── data1.csv
+├── data2 (done).csv
+├── data3.xls</code></pre></td>
+            <td><pre><code>.
+├── data1 (done).csv
+├── data2 (done).csv
+├── data3 (done).xls</code></pre></td>
+        </tr>
+    </tbody>
+</table>
+
 ### Case insensitive finds
 
 ```
@@ -328,32 +354,6 @@ $ renamer -d --path-element name --find "/\./g" --replace " " *
             <td><pre><code>.
 ├── loads of full stops every where.jpeg
 ├── loads of full stops every where.mp4</code></pre></td>
-        </tr>
-    </tbody>
-</table>
-
-### Add a conditional suffix
-
-Add a `(done)` suffix to the `name` element only in cases where it does not already exist.
-
-```
-$ renamer -d --path-element name --find "/(data\d+)$/" --replace "$1 (done)" *
-```
-
-<table>
-    <thead>
-        <tr><th>Before</th><th>After</th></tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><pre><code>.
-├── data1.csv
-├── data2 (done).csv
-├── data3.xls</code></pre></td>
-            <td><pre><code>.
-├── data1 (done).csv
-├── data2 (done).csv
-├── data3 (done).xls</code></pre></td>
         </tr>
     </tbody>
 </table>
