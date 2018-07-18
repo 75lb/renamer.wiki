@@ -355,3 +355,29 @@ $ renamer -d --replace "Image{{index}}.jpg" *
         </tr>
     </tbody>
 </table>
+
+### Use a custom index format
+
+You can specify the format of the `{{index}}}` value by passing a [printf format string](https://en.wikipedia.org/wiki/Printf_format_string) to `--index-format`.
+
+```
+$ renamer -d --replace "Image{{index}}.jpg" --index-format %03d *
+```
+
+<table>
+    <thead>
+        <tr><th>Before</th><th>After</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><pre><code>.
+├── IMG_5776.JPG
+├── IMG_5777.JPG
+├── IMG_5778.JPG</code></pre></td>
+            <td><pre><code>.
+├── Image001.jpg
+├── Image002.jpg
+├── Image003.jpg</code></pre></td>
+        </tr>
+    </tbody>
+</table>
