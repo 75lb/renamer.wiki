@@ -7,7 +7,7 @@ Some real-world examples.
 #### Contents
 
 * [The basics](#the-basics)
-* Regular expression examples
+* [Regular expression examples](#regular-expression-examples)
 * {{index}} token examples
 
 ## The basics
