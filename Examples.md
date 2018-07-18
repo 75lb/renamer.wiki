@@ -126,7 +126,7 @@ $ renamer -d --find "Season 1 - " *
 
 ### Replace a specific path element
 
-This diagram below highlights the different elements of a path. You can operate on a specific element using the `--path-element` option - valid values are `base`, `name` and `ext`.
+This diagram below highlights the different elements of a path. You can operate on a specific element using the `--path-element` option - valid values are `base` (the default), `name` and `ext`.
 
 ```
 ┌─────────────────────┬────────────┐
@@ -284,7 +284,7 @@ $ renamer -d --find "/\s/g" *
     </tbody>
 </table>
 
-### Simple filename cleanup
+### Simplify noisy filenames
 
 ```
 $ renamer -d --find "/.*_(\d+)_.*/" --replace "Video $1.mp4" *
@@ -310,10 +310,10 @@ $ renamer -d --find "/.*_(\d+)_.*/" --replace "Video $1.mp4" *
 
 ### Do something about all those full stops
 
-This example replaces all full-stops except the final one before the extension name.
+This example replaces all full-stops within the `name` path element.
 
 ```
-$ renamer -d --find "/\.(?!\w+$)/g" --replace " " *
+$ renamer -d --path-element name --find "/\./g" --replace " " *
 ```
 
 <table>
