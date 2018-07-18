@@ -332,9 +332,12 @@ $ renamer -d --path-element name --find "/\./g" --replace " " *
     </tbody>
 </table>
 
-### If not already done, add your name to matching files
+### Add a conditional suffix
+
+Add a `(done)` suffix to the `name` element only in cases where it does not already exist.
+
 ```
-$ renamer -d --find "/(data\d)(\.\w+)/" --replace "$1 (checked by Lloyd)$2" *
+$ renamer -d --path-element name --find "/(data\d+)$/" --replace "$1 (done)" *
 ```
 
 <table>
@@ -345,12 +348,12 @@ $ renamer -d --find "/(data\d)(\.\w+)/" --replace "$1 (checked by Lloyd)$2" *
         <tr>
             <td><pre><code>.
 ├── data1.csv
-├── data2 (checked by Lloyd).csv
+├── data2 (done).csv
 ├── data3.xls</code></pre></td>
             <td><pre><code>.
-├── data1 (checked by Lloyd).csv
-├── data2 (checked by Lloyd).csv
-├── data3 (checked by Lloyd).xls</code></pre></td>
+├── data1 (done).csv
+├── data2 (done).csv
+├── data3 (done).xls</code></pre></td>
         </tr>
     </tbody>
 </table>
