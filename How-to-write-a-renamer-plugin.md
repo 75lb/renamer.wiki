@@ -18,7 +18,7 @@ The full signature of the `replace` method looks like this.
    * @param {object} options - The current options (in camel-case), e.g. `options.find`, `options.replace` plus any custom options.
    * @param {number} index - The index of the current filePath within the full list of input files.
    * @param {string[]} files - The full list of input files to process (after glob expressions have been expanded).
-   * @returns {string} - The modified file path.
+   * @returns {string} - The modified or unmodified file path.
    */
   replace (filePath, options, index, files) {
     // do work
@@ -136,7 +136,7 @@ module.exports = PluginBase => class Plugin extends PluginBase {
    * @param {object} options - The current options (in camel-case), e.g. `options.find`, `options.replace` plus any custom options.
    * @param {number} index - The index of the current filePath within the full list of input files.
    * @param {string[]} files - The full list of input files to process (after glob expressions have been expanded).
-   * @returns {string} - The modified file path.
+   * @returns {string} - The modified or unmodified file path.
    */
   replace (filePath, options, index, files) {
     const path = require('path')
