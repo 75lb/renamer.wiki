@@ -334,7 +334,7 @@ $ renamer -d --find "/(data\d)(\.\w+)/" --replace "$1 (checked by Lloyd)$2" *
     </tbody>
 </table>
 
-## Index token
+## `{{index}}` token examples
 
 ### Give your images a new numbering scheme
 
