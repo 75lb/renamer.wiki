@@ -263,6 +263,27 @@ $ renamer -d --find "/e/g" --replace "E" *
     </tbody>
 </table>
 
+### Strip out whitespace
+
+```
+$ renamer -d --find "/\s/g" *
+```
+<table>
+    <thead>
+        <tr><th>Before</th><th>After</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><pre><code>.
+├── video A .mp4
+├── video -  B.mp4</code></pre></td>
+            <td><pre><code>.
+├── videoA.mp4
+├── video-B.mp4</code></pre></td>
+        </tr>
+    </tbody>
+</table>
+
 ### Simple filename cleanup
 
 ```
