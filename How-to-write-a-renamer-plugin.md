@@ -142,7 +142,7 @@ module.exports = PluginBase => class Plugin extends PluginBase {
     const path = require('path')
     const file = path.parse(filePath)
     const newName = file.name + '_example'
-    return path.join(file.dir, newName, file.ext)
+    return path.join(file.dir, newName + file.ext)
   }
 }
 ```
