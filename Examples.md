@@ -271,7 +271,7 @@ $ renamer -d --find "/mpeg4/i" --replace "mp4" *
 By default, matches are replaced only once. Use a regular expression with the `g` flag to replace all matches.
 
 ```
-$ renamer -d --find "/e/g" --replace "E" *
+$ renamer -d --find "/e/g" --replace "_" *
 ```
 <table>
     <thead>
@@ -283,8 +283,8 @@ $ renamer -d --find "/e/g" --replace "E" *
 ├── A video.mp4
 ├── Another video.mp4</code></pre></td>
             <td><pre><code>.
-├── A vidEo.mp4
-├── AnothEr vidEo.mp4</code></pre></td>
+├── A vid_o.mp4
+├── Anoth_r vid_o.mp4</code></pre></td>
         </tr>
     </tbody>
 </table>
