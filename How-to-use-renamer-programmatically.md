@@ -24,7 +24,7 @@ renamer.rename({
   files: [ 'pics/*' ],
   find: 'pic',
   replace: 'photo',
-  dryRun: false
+  dryRun: true
 })
 ```
 
