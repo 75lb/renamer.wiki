@@ -9,6 +9,7 @@ Some real-world examples.
 * [The basics](#the-basics)
 * [Regular expression examples](#regular-expression-examples)
 * [{{index}} token examples](#index-token-examples)
+* [`--force` mode](#force-mode)
 
 ## The basics
 
@@ -408,6 +409,37 @@ $ renamer -d --replace "Image{{index}}.jpg" --index-format %03d *
 ├── Image001.jpg
 ├── Image002.jpg
 ├── Image003.jpg</code></pre></td>
+        </tr>
+    </tbody>
+</table>
+
+## Force mode
+
+
+### Changing file name case on a case-insensitive OS
+
+On a *case-insensitive system*, this command (renaming `file.jpg` to `File.jpg`) will fail as the target file already exists.
+
+```
+$ renamer -d --find file --replace File file.jpg
+```
+
+You can override this behaviour by setting the `--force` flag.
+
+```
+$ renamer -d --find file --replace File file.jpg --force
+```
+
+<table>
+    <thead>
+        <tr><th>Before</th><th>After</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><pre><code>.
+├── file.jpg</code></pre></td>
+            <td><pre><code>.
+├── File.jpg</code></pre></td>
         </tr>
     </tbody>
 </table>
