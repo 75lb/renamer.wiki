@@ -418,7 +418,7 @@ $ renamer -d --replace "Image{{index}}.jpg" --index-format %03d *
 
 ### Changing file name case on a case-insensitive OS
 
-On a *case-insensitive system*, this command (renaming `file.jpg` to `File.jpg`) will fail as the target file already exists.
+On a case-insensitive system (e.g. macOS or Windows), this command (renaming `file.jpg` to `File.jpg`) will fail as the target file already exists.
 
 ```
 $ renamer -d --find file --replace File file.jpg
