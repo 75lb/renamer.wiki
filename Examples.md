@@ -1,7 +1,7 @@
 Some real-world examples.
 
 **Please note:**
-* All examples include the dry-run `-d` option to avoid any accidents caused by copy-pasting the commands.
+* All examples include the dry-run `-d` flag to avoid any accidents caused by copy-pasting the commands.
 * The examples are tailored for Windows users, therefore use double-quotes. **Mac/Linux users must use single quotes for the examples to function correctly**.
 
 #### Contents
