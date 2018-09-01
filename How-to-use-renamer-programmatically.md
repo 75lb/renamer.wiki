@@ -1,4 +1,4 @@
-First read the [API docs](). 
+First read the [API docs](https://github.com/75lb/renamer/blob/master/docs/API.md).
 
 ### Typical usage
 
