@@ -3,7 +3,7 @@ Feel free to edit this wiki.
 ## Documentation
 
 * [Usage examples](./Examples)
-* [API docs](https://github.com/75lb/renamer/blob/next/docs/API.md)
+* [API docs](https://github.com/75lb/renamer/blob/master/docs/API.md)
 * [CLI docs](./Renamer-CLI-docs)
 * [Plugin list](https://npms.io/search?q=keywords%3Arenamer-plugin)
 
