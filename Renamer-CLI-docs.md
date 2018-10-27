@@ -47,6 +47,7 @@ You can view these docs at any time by running `renamer --help`.
   --index-format    The format of the number to replace `{{index}}` with. Specify a standard
                     printf format string, for example `%03d` would yield 001, 002, 003 etc.
                     Defaults to `%d`.
+  --index-root      The initial value for `{{index}}`. Defaults to 1.
 
   For detailed instructions, visit <u>https://github.com/75lb/renamer</u>
 
