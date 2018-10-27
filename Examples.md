@@ -387,6 +387,32 @@ $ renamer -d --replace "Image{{index}}.jpg" *
     </tbody>
 </table>
 
+### Give your images a new numbering scheme, starting from 10.
+
+By default, the `{{index}}` value begins at 1. You can override this by specifying an `--index-root` value.
+
+```
+$ renamer -d --replace "Image{{index}}.jpg" --index-root 10 *
+```
+
+<table>
+    <thead>
+        <tr><th>Before</th><th>After</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><pre><code>.
+├── IMG_5776.JPG
+├── IMG_5777.JPG
+├── IMG_5778.JPG</code></pre></td>
+            <td><pre><code>.
+├── Image10.jpg
+├── Image11.jpg
+├── Image12.jpg</code></pre></td>
+        </tr>
+    </tbody>
+</table>
+
 ### Use a custom index format
 
 You can specify the format of the `{{index}}}` value by passing a [printf format string](https://en.wikipedia.org/wiki/Printf_format_string) to `--index-format`.
