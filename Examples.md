@@ -387,7 +387,7 @@ $ renamer -d --replace "Image{{index}}.jpg" *
     </tbody>
 </table>
 
-### Give your images a new numbering scheme, starting from 10.
+### Give your images a new numbering scheme, starting from _n_.
 
 By default, the `{{index}}` value begins at 1. You can override this by specifying an `--index-root` value.
 
