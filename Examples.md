@@ -314,7 +314,7 @@ $ renamer -d --find "/\s/g" *
 ### Simplify noisy filenames
 
 ```
-$ renamer -d --find "/.*_(\d+)_.*/" --replace 'Video $1.mp4' *
+$ renamer -d --find "/.*_(\d+)_.*/" --replace "Video $1.mp4" *
 ```
 
 <table>
