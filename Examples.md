@@ -101,6 +101,14 @@ $ renamer -d --find pic --replace photo "**/"
     </tbody>
 </table>
 
+### Exclude certain directories
+
+Renamer supports standard bash [pattern matching](https://www.gnu.org/savannah-checkouts/gnu/bash/manual/bash.html#Pattern-Matching), which includes the `!(pattern-list)` exclusion syntax. For example, operate on all directories except `node_modules` and `coverage`:
+
+```
+$ renamer -d --find pic --replace photo "!(node_modules|coverage)/**"
+```
+
 ### Strip out unwanted text
 
 If omitted, `--replace` defaults to an empty string.
