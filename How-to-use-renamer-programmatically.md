@@ -13,7 +13,7 @@ pics
 Running this script...
 
 ```js
-const Renamer = require('renamer')
+import Renamer from 'renamer/index.mjs'
 const renamer = new Renamer()
 
 renamer.on('replace-result', replaceResult => {
