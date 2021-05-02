@@ -1,3 +1,5 @@
+_**These docs refer to an old version of renamer**_
+
 Renamer behaviour is defined by chaining together one or more replacement plugins. Input files are processed by each plugin in the chain, in order, with the output of one plugin being passed as input to the next. The default behaviour chains two built-in plugins: "default" and "index". At any point, you can see a description of the default (or custom) replace chain by viewing the CLI usage instructions (`renamer --help`):
 
 ```
