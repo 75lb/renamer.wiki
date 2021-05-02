@@ -9,8 +9,8 @@ Feel free to edit this wiki.
 
 ## Tutorials
 
-* [How to use plugins](./How-to-use-renamer-plugins)
-* [How to write a plugin](./How-to-write-a-renamer-plugin)
+* [How to use replace chain plugins](./How-to-use-replace-chain-plugins)
+* [How to write a replace chain plugin](./How-to-write-a-replace-chain-plugin)
 * [How to use renamer programmatically](How-to-use-renamer-programmatically)
 * [Using glob expressions](./Using-glob-expressions-with-renamer)
 * [How to change the case of a file on a case-insensitive OS](./How-to-change-the-case-of-a-file-on-a-case-insensitive-OS)
