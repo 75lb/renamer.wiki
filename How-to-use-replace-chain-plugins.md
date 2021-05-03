@@ -1,6 +1,6 @@
 **_These docs are for renamer v3. See [this page](https://github.com/75lb/renamer/wiki/How-to-use-renamer-plugins-(renamer-v2)) for renamer v2 docs._**
 
-Renamer behaviour is defined by chaining together one or more replace chain plugins. Input files are processed by each plugin in the chain, in order, with the output of one plugin being passed as input to the next. For example, if the first item in the chain adds a prefix and the second adds a suffix then the final output will have both a prefix and suffix.
+Renamer behaviour is defined by chaining together one or more replace chain plugins. Input files are processed by each plugin in the chain, in order, with the output of one plugin being passed to the input of the next. For example, if the first item in the chain adds a prefix and the second adds a suffix then the final output will have both a prefix and suffix.
 
 By default, renamer chains two built-in plugins: [find-replace](https://github.com/75lb/renamer/blob/mjs/lib/chain/find-replace.mjs) and [index-replace](https://github.com/75lb/renamer/blob/mjs/lib/chain/index-replace.mjs). At any point, you can see a description of the loaded replace chain by viewing the CLI usage instructions (`renamer --help`):
 
