@@ -1,6 +1,6 @@
 Renamer behaviour is defined by chaining together one or more replace chain plugins. Input files are processed by each plugin in the chain, in order, with the output of one plugin being passed as input to the next. For example, if the first item in the chain adds a prefix and the second adds a suffix then the final output will have both a prefix and suffix.
 
-By default, renamer chains two built-in plugins: "find-replace" and "index-replace". At any point, you can see a description of the loaded replace chain by viewing the CLI usage instructions (`renamer --help`):
+By default, renamer chains two built-in plugins: [find-replace](https://github.com/75lb/renamer/blob/mjs/lib/chain/find-replace.mjs) and [index-replace](https://github.com/75lb/renamer/blob/mjs/lib/chain/index-replace.mjs). At any point, you can see a description of the loaded replace chain by viewing the CLI usage instructions (`renamer --help`):
 
 <pre><code><u>Replace chain</u>
 
@@ -51,18 +51,27 @@ Plugin: RenamerCase
             lower, upper, snake, start.
 ```
 
-This example changes the case of all input file names to camel-case. It highlights also that the `renamer-` prefix of plugins can be omitted for brevity.
+This example changes the case of all input file names to camel-case.
 
 ```
-$ renamer -d --plugin case --case camel *
+$ renamer --dry-run --chain renamer-case --case camel lib/*
+
+Dry run
+
+✔︎ lib/cli-app.mjs → lib/cliApp.mjs
+✔︎ lib/cli-options.mjs → lib/cliOptions.mjs
+✔︎ lib/rename-file.mjs → lib/renameFile.mjs
+✔︎ lib/replace-chain.mjs → lib/replaceChain.mjs
+
+Rename complete: 4 of 7 files renamed.
 ```
 
-Some plugins work best following the built-in "default" plugin, for example [renamer-index-dir](https://github.com/75lb/renamer-index-dir). This plugin works the same as the built-in "index" except each directory has its own count.
+Some plugins work best following the built-in `find-replace` plugin, for example [renamer-index-dir](https://github.com/75lb/renamer-index-dir). This plugin works the same as the built-in `index-replace` except each directory has its own count.
 
-**Important**: you must specify the `--plugin` option for each value passed, i.e. `--plugin default --plugin index-dir`. This form is invalid: `--plugin default index-dir`.
+**Important**: you must specify the `--chain` option for each value passed, i.e. `--chain find-replace --chain renamer-index-dir`. This form is invalid: `--chain find-replace renamer-index-dir`.
 ```
 $ npm install -g renamer-index-dir
-$ renamer --plugin default --plugin index-dir --help
+$ renamer --chain find-replace --chain renamer-index-dir --help
 ```
 
 The replace chain.
@@ -70,12 +79,12 @@ The replace chain.
 ```
 Replace chain
 
-  ↓ Default           Find and replace strings and regular expressions.
+  ↓ FindReplace       Find and replace strings and regular expressions.
   ↓ RenamerIndexDir   Replaces the `{{index}}` token, resetting the counter for each folder visited.
 ```
 
 An example invocation.
 
 ```
-$ renamer --plugin default --plugin index-dir --find "/$/" --replace {{index}} "*/*"
+$ renamer --chain find-replace --chain renamer-index-dir --find "/$/" --replace {{index}} "*/*"
 ```
