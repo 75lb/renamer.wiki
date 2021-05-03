@@ -13,34 +13,34 @@ pics
 Running this script...
 
 ```js
-const Renamer = require('renamer')
+import Renamer from 'renamer'
+
 const renamer = new Renamer()
-
-renamer.on('replace-result', replaceResult => {
-  console.log(replaceResult)
-})
-
-renamer.rename({
-  files: [ 'pics/*' ],
+const options = {
+  files: ['pics/*'],
   find: 'pic',
   replace: 'photo',
   dryRun: true
-})
+}
+for await (const result of renamer.results(options)) {
+  console.log(result)
+}
 ```
 
 ...will result in the following output. 
 
 ```
-$ node example.js
-{ from: 'pics/pic1.jpg',
+$ node example.mjs
+{ 
+  from: 'pics/pic1.jpg',
   to: 'pics/photo1.jpg',
-  renamed: true }
-{ from: 'pics/pic2.jpg',
+  renamed: true
+}
+{ 
+  from: 'pics/pic2.jpg',
   to: 'pics/photo2.jpg',
-  renamed: true }
-{ from: 'pics/pics',
-  to: 'pics/photos',
-  renamed: true }
+  renamed: true 
+}
 ```
 
 Remove the `dryRun: true` flag to complete the renames on disk.
