@@ -32,7 +32,7 @@ Further down you will see options specific to the loaded plugins.
 You create a custom replace chain by setting the `--chain` option one or more times. All plugins can be used in isolation or combined with others. For example, install the [renamer-case](https://github.com/75lb/renamer-case) plugin then view its docs with the `--help` flag.
 
 ```
-$ npm install -g renamer-case
+$ npm install renamer-case
 $ renamer --chain renamer-case --help
 ```
 
@@ -72,7 +72,7 @@ Some plugins work best following the built-in `find-replace` plugin, for example
 
 **Important**: you must specify the `--chain` option for each value passed, i.e. `--chain find-replace --chain renamer-index-dir`. This form is invalid: `--chain find-replace renamer-index-dir`.
 ```
-$ npm install -g renamer-index-dir
+$ npm install renamer-index-dir
 $ renamer --chain find-replace --chain renamer-index-dir --help
 ```
 
