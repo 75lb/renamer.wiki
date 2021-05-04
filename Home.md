@@ -18,3 +18,4 @@ Feel free to edit this wiki.
 ## Troubleshooting
 
 * [How to avoid 'argument list too long'](./How-to-avoid-'argument-list-too-long')
+* [How to avoid ambigous values on the command line](https://github.com/75lb/renamer/wiki/How-to-avoid-ambigous-values-on-the-command-line)
