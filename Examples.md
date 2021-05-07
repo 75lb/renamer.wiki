@@ -117,7 +117,6 @@ Dry run
 ✔︎ lib/cli-args.js → lib/cli-args.mjs
 ✔︎ lib/config.js → lib/config.mjs
 ✔︎ lib/middleware-plugin.js → lib/middleware-plugin.mjs
-...etc
 ```
 
 ### Strip out unwanted text
