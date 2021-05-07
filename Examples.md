@@ -103,16 +103,12 @@ $ renamer -d --find pic --replace photo "**/"
 
 ### Exclude certain directories
 
-Renamer supports standard bash [pattern matching](https://www.gnu.org/savannah-checkouts/gnu/bash/manual/bash.html#Pattern-Matching), which includes the `!(pattern-list)` exclusion syntax. For example, operate on all files in all directories except `node_modules` and `coverage`:
+Renamer supports standard bash [pattern matching](https://www.gnu.org/savannah-checkouts/gnu/bash/manual/bash.html#Pattern-Matching), which includes the `!(pattern-list)` exclusion syntax. 
+
+For example, rename `.js` files to `.mjs` files in all folders except `node_modules` and `coverage`:
 
 ```
-$ renamer -d --find pic --replace photo "!(node_modules|coverage)/**"
-```
-
-Rename all `.js` files to `.mjs` files in all folders except `node_modules`:
-
-```
-$ renamer -d --find /\.js$/ --replace .mjs --path-element ext "!(node_modules)/**"
+$ renamer -d --find /\.js$/ --replace .mjs --path-element ext "!(node_modules|coverage)/**"
 
 Dry run 
 
@@ -121,6 +117,7 @@ Dry run
 ✔︎ lib/cli-args.js → lib/cli-args.mjs
 ✔︎ lib/config.js → lib/config.mjs
 ✔︎ lib/middleware-plugin.js → lib/middleware-plugin.mjs
+...etc
 ```
 
 ### Strip out unwanted text
