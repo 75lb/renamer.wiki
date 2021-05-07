@@ -109,6 +109,20 @@ Renamer supports standard bash [pattern matching](https://www.gnu.org/savannah-c
 $ renamer -d --find pic --replace photo "!(node_modules|coverage)/**"
 ```
 
+Rename all `.js` files to `.mjs` files in all folders except `node_modules`:
+
+```
+$ renamer -d --find /\.js$/ --replace .mjs --path-element ext "!(node_modules)/**"
+
+Dry run 
+
+✔︎ bin/cli.js → bin/cli.mjs
+✔︎ lib/cli-app.js → lib/cli-app.mjs
+✔︎ lib/cli-args.js → lib/cli-args.mjs
+✔︎ lib/config.js → lib/config.mjs
+✔︎ lib/middleware-plugin.js → lib/middleware-plugin.mjs
+```
+
 ### Strip out unwanted text
 
 If omitted, `--replace` defaults to an empty string.
