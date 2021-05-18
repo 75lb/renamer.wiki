@@ -3,6 +3,7 @@ Some real-world examples.
 **Please note:**
 * **The examples are tailored for Windows users, therefore use double-quotes. Mac/Linux users must use single quotes for the examples to function correctly**.
 * All examples include the dry-run `-d` flag to avoid any accidents caused by copy-pasting the commands.
+* These examples assume renamer is installed globally (`npm install --global renamer`).
 
 #### Contents
 
@@ -10,6 +11,7 @@ Some real-world examples.
 * [Regular expression examples](#regular-expression-examples)
 * [{{index}} token examples](#index-token-examples)
 * [`--force` mode](#force-mode)
+* [Plugin examples](#plugin-examples)
 
 ## The basics
 
@@ -487,3 +489,25 @@ $ renamer -d --find file --replace File file.jpg --force
         </tr>
     </tbody>
 </table>
+
+## Plugin Examples
+
+First, please read the tutorial on [using replace chain plugins](https://github.com/75lb/renamer/wiki/How-to-use-replace-chain-plugins).
+
+### Format all filenames as camel case
+
+This example uses the [renamer-case plugin](https://github.com/75lb/renamer-case) to change the case of all input file names to camel-case. For the `--case` option, you can specify `camel`, `kebab`, `lower`, `upper`, `snake` or `start`.
+
+```
+$ renamer install --global renamer-case
+$ renamer --dry-run --chain renamer-case --case camel lib/*
+
+Dry run
+
+✔︎ lib/cli-app.mjs → lib/cliApp.mjs
+✔︎ lib/cli-options.mjs → lib/cliOptions.mjs
+✔︎ lib/rename-file.mjs → lib/renameFile.mjs
+✔︎ lib/replace-chain.mjs → lib/replaceChain.mjs
+
+Rename complete: 4 of 7 files renamed.
+```
