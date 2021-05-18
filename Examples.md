@@ -3,7 +3,7 @@ Some real-world examples.
 **Please note:**
 * **The examples are tailored for Windows users, therefore use double-quotes. Mac/Linux users must use single quotes for the examples to function correctly**.
 * All examples include the dry-run `-d` flag to avoid any accidents caused by copy-pasting the commands.
-* These examples assume renamer is installed globally (`npm install --global renamer`).
+* These examples assume renamer is installed globally for general use on the command line (`npm install --global renamer`).
 
 #### Contents
 
