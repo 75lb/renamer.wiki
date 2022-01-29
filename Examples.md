@@ -178,6 +178,31 @@ $ renamer -d --path-element ext --find txt --replace log *
     </tbody>
 </table>
 
+### Replace all `.mjs` file extensions with `.js`
+
+Real-life example of changing file extensions in a software project.
+
+```
+$ renamer -d --path-element ext rollup.config.mjs index.mjs bin/* lib/* test/*.mjs -f ".mjs" -r ".js"
+
+Dry run
+
+✔︎ rollup.config.mjs → rollup.config.js
+✔︎ index.mjs → index.js
+✔︎ bin/downloads.mjs → bin/downloads.js
+✔︎ bin/npms.mjs → bin/npms.js
+✔︎ bin/registry.mjs → bin/registry.js
+✔︎ lib/downloads.mjs → lib/downloads.js
+✔︎ lib/npms-api.mjs → lib/npms-api.js
+✔︎ lib/registry.mjs → lib/registry.js
+✔︎ test/downloads.mjs → test/downloads.js
+✔︎ test/npms-api.mjs → test/npms-api.js
+✔︎ test/registry.mjs → test/registry.js
+
+Rename complete: 11 of 11 files renamed.
+```
+
+
 ## Regular Expression examples
 
 The `--find` option accepts a plain string or [Javascript regular expression literal](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions). These examples demonstrate using regular expressions in find expressions.
